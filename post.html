@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Post an item · The Forgotten Store</title>
@@ -31,6 +32,8 @@
   </div>
 
   <div class="callout"><b>Got a picture?</b> Upload it first: <a href="https://github.com/theforgottenstore/Theforgottenstore.github.io/upload/main/images" target="_blank" rel="noopener">Upload a picture to GitHub</a> → drag the file in → <b>Commit changes</b>. Then type its file name below (for example <code>sword.png</code>). Wide pictures (16 by 10) look best.</div>
+
+  <div class="callout"><b>Pictures only.</b> Anything you upload to GitHub can be seen and downloaded by everyone. Never upload a model file, a script or a .zip there: buyers get those from you on Discord after they pay.</div>
 
   <form class="form" id="f">
     <label>Name <input id="name" required maxlength="80" placeholder="Low-poly Mining Cart"></label>
@@ -77,37 +80,6 @@
   <div class="callout"><b>Changing or removing an item later:</b> open the store list on GitHub and edit its lines, or delete its whole block between <code>{</code> and <code>},</code>. Items show newest first.</div>
 </main>
 
-<script>
-const $ = id => document.getElementById(id);
-const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "item";
-$("f").addEventListener("submit", async e => {
-  e.preventDefault();
-  let list = [];
-  try { list = await (await fetch("products.json", { cache: "no-store" })).json(); } catch { list = []; }
-  if (!Array.isArray(list)) list = [];
-  let id = slug($("name").value);
-  while (list.some(p => p.id === id)) id += "-2";
-  const img = $("image").value.trim();
-  const item = {
-    id,
-    name: $("name").value.trim(),
-    category: $("category").value,
-    price: Math.max(0, Number($("price").value) || 0),
-    image: img ? (img.includes("/") ? img : `images/${img}`) : "",
-    description: $("description").value.trim(),
-    tags: $("tags").value.split(",").map(t => t.trim()).filter(Boolean).slice(0, 6),
-    buy: $("buy").value.trim(),
-    new: $("isnew").checked,
-  };
-  $("out").textContent = JSON.stringify([item, ...list], null, 2) + "\n";
-  $("result").hidden = false;
-  $("copy").textContent = "Copy";
-  $("result").scrollIntoView({ behavior: "smooth", block: "start" });
-});
-$("copy").addEventListener("click", () => {
-  const select = () => { const r = document.createRange(); r.selectNodeContents($("out")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $("copy").textContent = "Selected: press Ctrl+C"; };
-  try { navigator.clipboard.writeText($("out").textContent).then(() => { $("copy").textContent = "Copied"; }, select); } catch { select(); }
-});
-</script>
+<script src="post.js"></script>
 </body>
 </html>

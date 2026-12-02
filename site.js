@@ -15,6 +15,11 @@ const CATEGORIES = {
   other: { name: "Other", short: "Other", color: "#b28be8" },
 };
 
+// the store must never run inside someone else's page (a fake site showing ours with its own buttons on top)
+if (window.top !== window.self) { try { window.top.location = window.location.href; } catch { document.documentElement.hidden = true; } }
+
+// only real https links may be followed: a "javascript:" link in the store list would run code on the buyer's page
+const safeLink = u => { try { const x = new URL(String(u || "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const money = n => (Number(n) > 0 ? `$${Number(n) % 1 ? Number(n).toFixed(2) : Number(n)}` : "Free");
 
@@ -40,6 +45,7 @@ if (overlay) {
   let lastFocus = null;
   const close = () => { overlay.hidden = true; if (lastFocus) lastFocus.focus(); };
   openBuy = (name, price, link, from) => {
+    link = safeLink(link);
     if (link) { window.location.href = link; return; }
     lastFocus = from || null;
     document.getElementById("buyTitle").textContent = `Buy ${name} (${money(price)})`;
@@ -74,7 +80,7 @@ function placeholder(cat) {
 function card(p) {
   const cat = CATEGORIES[p.category] || CATEGORIES.other;
   const img = p.image ? esc(p.image) : placeholder(p.category);
-  const tags = (p.tags || []).slice(0, 3).map(t => `<span>${esc(t)}</span>`).join("");
+  const tags = (Array.isArray(p.tags) ? p.tags : []).slice(0, 3).map(t => `<span>${esc(t)}</span>`).join("");
   return `<article class="item">
     <div class="thumb"><img src="${img}" alt="${esc(p.name)}" loading="lazy">${p.new ? '<span class="new">New</span>' : ""}</div>
     <div class="body">
