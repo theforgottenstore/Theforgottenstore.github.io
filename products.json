@@ -1,0 +1,35 @@
+[
+  {
+    "id": "bulwark-full",
+    "name": "Bulwark AntiCheat FULL",
+    "category": "scripts",
+    "price": 20,
+    "image": "",
+    "description": "Everything in Advanced, plus a remote spam limiter, honeypot remotes, Money Watch, game packs and an in-game admin panel.",
+    "tags": ["Roblox", "Anticheat", "Server-side"],
+    "buy": "",
+    "new": true
+  },
+  {
+    "id": "bulwark-advanced",
+    "name": "Bulwark AntiCheat Advanced",
+    "category": "scripts",
+    "price": 15,
+    "image": "",
+    "description": "Speed, noclip, fly and teleport checks with a saved strike system: warning, kick, timed bans.",
+    "tags": ["Roblox", "Anticheat", "Server-side"],
+    "buy": "",
+    "new": false
+  },
+  {
+    "id": "bulwark-lite",
+    "name": "Bulwark AntiCheat Lite",
+    "category": "scripts",
+    "price": 7,
+    "image": "",
+    "description": "Speed and noclip checks that put cheaters back and alert admins. Never punishes by mistake.",
+    "tags": ["Roblox", "Anticheat"],
+    "buy": "",
+    "new": false
+  }
+]

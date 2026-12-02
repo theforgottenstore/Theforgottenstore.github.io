@@ -3,247 +3,278 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Bulwark AntiCheat for Roblox: Lite, Advanced and FULL. Server-side checks for speed, noclip, fly, teleport and exploits.">
-<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Forgotten Studio Store</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<title>The Forgotten Store</title>
+<meta name="description" content="Bulwark AntiCheat for Roblox: server-side checks for speed, noclip, fly, teleport and exploits. Lite $7, Advanced $15, FULL $20.">
+<meta property="og:title" content="The Forgotten Store">
+<meta property="og:description" content="Bulwark AntiCheat for Roblox. Stop cheaters on the server, where they can't switch it off.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0e13">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z' fill='%230b0e13' stroke='%23e3aa3d' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<style>
-/* Layout: one centred column; a hero with the shield, three tier cards side by side (stacked on phones), then a
-   compare grid, a 4-step buying strip and the FAQ. One look on purpose: a dark steel console with one brass accent. */
-:root {
-  --bg: #0e1116;
-  --panel: #151a22;
-  --panel-2: #1b212b;
-  --line: #2a3240;
-  --fg: #e6e9ef;
-  --muted: #9aa3b2;
-  --brass: #e0a83a;
-  --brass-ink: #1a1305;
-  --lite: #3fbf8f;
-  --adv: #4f8fe6;
-  --full: #e0a83a;
-  --font-display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
-  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
-  color-scheme: dark;
-}
-* { box-sizing: border-box; }
-body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
-.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-h1, h2, h3 { font-family: var(--font-display); letter-spacing: 0.01em; text-wrap: balance; margin: 0; }
-a { color: var(--brass); }
-:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; border-radius: 6px; }
-.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-
-/* top bar */
-.bar { border-bottom: 1px solid var(--line); }
-.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
-.brand { font-family: var(--font-display); font-weight: 700; font-size: 18px; display: flex; align-items: center; gap: 10px; }
-.brand svg { width: 22px; height: 22px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 600 15px var(--font-body); border-radius: 8px; padding: 11px 18px; border: 1px solid var(--line); background: var(--panel-2); color: var(--fg); text-decoration: none; cursor: pointer; transition: transform .12s ease, background .12s ease; }
-.btn:hover { background: #222a36; transform: translateY(-1px); }
-.btn.primary { background: var(--brass); color: var(--brass-ink); border-color: var(--brass); }
-.btn.primary:hover { background: #ebb64d; }
-
-/* hero */
-.hero { padding-block: 64px 40px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; }
-.hero h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.05; margin-block: 12px 16px; }
-.hero h1 em { font-style: normal; color: var(--brass); }
-.hero p { color: var(--muted); max-width: 56ch; margin: 0 0 24px; font-size: 17px; }
-.hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
-.console { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; font-family: var(--font-mono); font-size: 13px; line-height: 1.7; min-width: 0; overflow-x: auto; }
-.console .t { color: var(--muted); }
-.console .w { color: var(--brass); }
-.console .ok { color: var(--lite); }
-.console .x { color: #ef6b5b; }
-
-/* tiers */
-section { padding-block: 40px; }
-.section-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
-.section-head h2 { font-size: clamp(26px, 4vw, 34px); }
-.tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.tier { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-.tier.best { border-color: var(--full); box-shadow: 0 0 0 1px var(--full) inset; }
-.tier .tag { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.pill { font: 600 11px var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 8px; border-radius: 999px; }
-.tier h3 { font-size: 24px; display: flex; align-items: center; gap: 10px; }
-.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-.price { font-family: var(--font-display); font-size: 44px; font-weight: 700; line-height: 1; }
-.price small { font: 500 14px var(--font-body); color: var(--muted); margin-left: 6px; }
-.tier p { color: var(--muted); margin: 0; }
-.tier ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; flex: 1; }
-.tier li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; font-size: 15px; }
-.tier li::before { content: "✓"; color: var(--lite); font-weight: 700; }
-.tier li.plus::before { content: "+"; color: var(--brass); }
-.tier .btn { width: 100%; }
-.lines { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
-
-/* compare */
-.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
-table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 15px; }
-th, td { padding: 12px 16px; border-bottom: 1px solid var(--line); text-align: left; }
-th { font: 600 13px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); background: var(--panel); }
-td.c, th.c { text-align: center; width: 120px; }
-tr:last-child td { border-bottom: 0; }
-.yes { color: var(--lite); font-weight: 700; }
-.no { color: #4a5363; }
-
-/* steps */
-.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.step { border-top: 2px solid var(--line); padding-top: 14px; min-width: 0; }
-.step .n { font: 500 13px var(--font-mono); color: var(--brass); }
-.step h3 { font-size: 18px; margin-block: 6px; }
-.step p { margin: 0; color: var(--muted); font-size: 15px; }
-
-/* faq */
-.faq { display: grid; gap: 8px; }
-details { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
-summary { cursor: pointer; font-weight: 600; }
-details p { color: var(--muted); margin: 10px 0 0; }
-code { font-family: var(--font-mono); font-size: 0.92em; background: var(--panel-2); padding: 1px 6px; border-radius: 4px; }
-
-footer { border-top: 1px solid var(--line); margin-top: 40px; }
-footer .wrap { padding-block: 24px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; color: var(--muted); font-size: 14px; }
-
-/* buy panel */
-.overlay { position: fixed; inset: 0; background: rgba(5, 7, 10, 0.72); display: grid; place-items: center; padding: 16px; z-index: 20; }
-.sheet { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; width: min(520px, 100%); padding: 24px; display: grid; gap: 16px; max-height: 90vh; overflow-y: auto; }
-.sheet h3 { font-size: 22px; }
-.sheet ol { margin: 0; padding-left: 20px; display: grid; gap: 10px; color: var(--muted); }
-.sheet ol b { color: var(--fg); }
-.copyrow { display: flex; gap: 8px; align-items: center; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 8px 8px 12px; }
-.copyrow span { flex: 1; min-width: 0; font-family: var(--font-mono); font-size: 13px; overflow-wrap: anywhere; user-select: all; }
-.copyrow .btn { padding: 7px 12px; font-size: 13px; }
-.sheet .row { display: flex; gap: 10px; flex-wrap: wrap; }
-
-@media (max-width: 860px) {
-  .hero { grid-template-columns: 1fr; padding-block: 40px 24px; }
-  .tiers { grid-template-columns: 1fr; }
-  .steps { grid-template-columns: 1fr 1fr; }
-}
-@media (max-width: 480px) { .steps { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="bar">
+<header class="topbar">
   <div class="wrap">
-    <div class="brand">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="none" stroke="#e0a83a" stroke-width="2" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#e0a83a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Forgotten Studio Store
-    </div>
-    <a class="btn" href="https://discord.gg/NStajb68W5" target="_blank" rel="noopener">Join the Discord</a>
+    <a class="logo" href="./">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="none" stroke="#e3aa3d" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#e3aa3d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>The Forgotten Store<small>by The Forgotten Studio's</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="store.html">Store</a>
+      <a href="#features">Bulwark</a>
+      <a href="#how">How it works</a>
+      <a href="#plans">Pricing</a>
+      <a href="guide.html">Setup guide</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn primary cta-btn" href="#plans">Get Bulwark</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav">Menu</button>
+  </div>
+  <div class="mobile-nav" id="mnav">
+    <a href="store.html">Store</a>
+    <a href="#features">Bulwark</a>
+    <a href="#how">How it works</a>
+    <a href="#plans">Pricing</a>
+    <a href="guide.html">Setup guide</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://discord.gg/NStajb68W5" target="_blank" rel="noopener">Discord</a>
   </div>
 </header>
 
 <main>
-  <div class="wrap hero">
-    <div>
-      <div class="eyebrow">Bulwark AntiCheat · for Roblox</div>
-      <h1>Stop cheaters <em>on the server</em>, where they can't switch it off.</h1>
-      <p>Bulwark watches every player from your game's server twice a second. Speed hackers, noclippers, flyers and fake-remote exploiters get caught and put back, and you decide what happens next.</p>
-      <div class="ctas">
-        <a class="btn primary" href="#plans">See the three versions</a>
-        <a class="btn" href="https://discord.gg/NStajb68W5" target="_blank" rel="noopener">Ask a question</a>
-      </div>
-    </div>
-    <div class="console" aria-label="Example of what Bulwark writes to your server log">
-      <div class="t">[Bulwark] FULL 1.0.0 running</div>
-      <div><span class="w">19:42:07</span> @speedy_kid speed: 74 studs/s on foot (limit 27)</div>
-      <div><span class="w">19:42:09</span> @speedy_kid <span class="x">STRIKE 1</span> (a warning)</div>
-      <div><span class="w">19:43:30</span> @wall_walker noclip: walked through a wall</div>
-      <div><span class="w">19:44:02</span> @free_cash honeypot: fired the fake remote GiveCash</div>
-      <div><span class="w">19:44:02</span> @free_cash <span class="x">STRIKE 3</span> (a 24-hour ban)</div>
-      <div class="ok">✓ 18 other players: nothing flagged</div>
-    </div>
-  </div>
-
-  <section id="plans">
+  <section class="hero">
     <div class="wrap">
-      <div class="section-head">
-        <h2>Pick a version</h2>
-        <div class="eyebrow">One payment · yours to keep · upgrade for the difference</div>
+      <div>
+        <div class="eyebrow">Bulwark AntiCheat · for Roblox games</div>
+        <h1>Stop cheaters <em>on the server</em>, where they can't switch it off.</h1>
+        <p class="lead">Exploit programs run on the cheater's own computer. Bulwark runs on your game's server and checks every player twice a second, so speed hackers, noclippers, flyers and fake-remote exploiters get caught and put back.</p>
+        <div class="ctas">
+          <a class="btn primary" href="#plans">See pricing</a>
+          <a class="btn" href="guide.html">Read the setup guide</a>
+        </div>
+        <div class="facts">
+          <div><b>2×/s</b><span>checks per player</span></div>
+          <div><b>0</b><span>scripts on the player's side</span></div>
+          <div><b>5 min</b><span>to set up</span></div>
+          <div><b>$7</b><span>to start</span></div>
+        </div>
       </div>
-      <div class="tiers">
-        <article class="tier">
-          <div class="tag"><h3><span class="dot" style="background:var(--lite)"></span>Lite</h3></div>
-          <div class="price">$7<small>one time</small></div>
-          <p>The basics. Catches the two most common movement cheats and never punishes anyone by mistake.</p>
-          <ul>
-            <li>Speed check on the ground</li>
-            <li>Noclip check (walking through walls)</li>
-            <li>Cheaters are put back where they were</li>
-            <li>Admins in the server get an alert</li>
-            <li>Works with your own teleports and dashes</li>
-          </ul>
-          <div class="lines">5-minute setup · guide included</div>
-          <button class="btn" data-buy="Lite" type="button">Buy Lite</button>
+      <div class="console" aria-label="Example of what Bulwark writes to your server log">
+        <div class="chrome"><i></i><i></i><i></i><span>server log · example</span><span class="live">running</span></div>
+        <div class="log" id="log"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="store">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow">The store</div>
+        <h2>3D models, scripts and assets for Roblox and Unreal Engine</h2>
+        <p class="lead">Game-ready models, systems and tools made by The Forgotten Studio's. New items are added here as they're finished.</p>
+      </div>
+      <div class="cats">
+        <a class="catcard" href="store.html#roblox"><i style="background:#3fbf8f"></i><b>3D models for Roblox</b><span>Props, vehicles, characters, weapons</span></a>
+        <a class="catcard" href="store.html#unreal"><i style="background:#5b97ea"></i><b>Unreal Engine assets</b><span>Meshes, materials and blueprints</span></a>
+        <a class="catcard" href="store.html#scripts"><i style="background:#e3aa3d"></i><b>Scripts and systems</b><span>Anticheat, economy, combat, tools</span></a>
+        <a class="catcard" href="store.html#ui"><i style="background:#4fc4d9"></i><b>UI kits</b><span>Menus, shops, HUDs</span></a>
+        <a class="catcard" href="store.html#vfx"><i style="background:#ef6b5b"></i><b>VFX and animations</b><span>Effects, emotes, cutscenes</span></a>
+        <a class="catcard" href="store.html#maps"><i style="background:#8fbf3f"></i><b>Maps and builds</b><span>Lobbies, arenas, towns</span></a>
+      </div>
+      <div class="section-link">
+        <h3>Newest in the store</h3>
+        <a class="btn ghost" href="store.html">Browse everything</a>
+      </div>
+      <div class="items" id="latest"><p class="empty">Loading the store…</p></div>
+    </div>
+  </section>
+
+  <section class="band" id="features">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow">What it catches</div>
+        <h2>Every check runs on the server</h2>
+        <p class="lead">Players never get a copy of Bulwark, so there's nothing for a cheat program to find, read or turn off.</p>
+      </div>
+      <div class="grid3">
+        <article class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e3aa3d" stroke-width="1.8" stroke-linecap="round"><path d="M4 12h10M4 7h7M4 17h7M15 8l4 4-4 4"/></svg></div>
+          <div class="tier-tag">All versions</div>
+          <h3>Speed</h3>
+          <p>Compares how far each player moved with their real walk speed. Advanced and FULL also catch speed hackers who keep jumping.</p>
         </article>
-        <article class="tier">
-          <div class="tag"><h3><span class="dot" style="background:var(--adv)"></span>Advanced</h3></div>
-          <div class="price">$15<small>one time</small></div>
-          <p>The full movement anticheat with a strike system that remembers cheaters, even if they rejoin.</p>
-          <ul>
-            <li>Everything in Lite, improved</li>
-            <li class="plus">Speed while jumping, fly and teleport checks</li>
-            <li class="plus">Flags first, then strikes: warning, kick, timed bans</li>
-            <li class="plus">Strikes saved across servers, forgiven over time</li>
-            <li class="plus">Safe Mode to test your game first</li>
-            <li class="plus">Admin chat commands and bug-fix updates</li>
-          </ul>
-          <div class="lines">Uses Roblox's own ban system</div>
-          <button class="btn" data-buy="Advanced" type="button">Buy Advanced</button>
+        <article class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e3aa3d" stroke-width="1.8" stroke-linecap="round"><rect x="10" y="3" width="4" height="18" rx="1"/><path d="M3 12h18"/></svg></div>
+          <div class="tier-tag">All versions</div>
+          <h3>Noclip</h3>
+          <p>Notices players walking through solid walls. Tag secret doors and fake walls so they're allowed.</p>
         </article>
-        <article class="tier best">
-          <div class="tag"><h3><span class="dot" style="background:var(--full)"></span>FULL</h3><span class="pill" style="background:var(--brass);color:var(--brass-ink)">Best value</span></div>
-          <div class="price">$20<small>one time</small></div>
-          <p>Everything, plus the tools that stop the exploits that wreck game economies. New versions come here first.</p>
-          <ul>
-            <li>Everything in Advanced</li>
-            <li class="plus">Remote spam limiter</li>
-            <li class="plus">Honeypot remotes that catch exploiters on the spot</li>
-            <li class="plus">Money Watch: flags money coming in too fast</li>
-            <li class="plus">Combat, Obby, Racing and Simulator packs</li>
-            <li class="plus">In-game admin panel (F7)</li>
-            <li class="plus">Every update, priority help</li>
-          </ul>
-          <div class="lines">Optional permanent and alt-account bans</div>
-          <button class="btn primary" data-buy="FULL" type="button">Buy FULL</button>
+        <article class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e3aa3d" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v12M7 8l5-5 5 5M5 21h14"/></svg></div>
+          <div class="tier-tag">Advanced · FULL</div>
+          <h3>Fly and teleport</h3>
+          <p>Catches hovering, staying up longer than gravity allows, and big jumps across the map that no server script caused.</p>
+        </article>
+        <article class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e3aa3d" stroke-width="1.8" stroke-linecap="round"><path d="M4 20h16M7 16V9M12 16V5M17 16v-4"/></svg></div>
+          <div class="tier-tag">Advanced · FULL</div>
+          <h3>Strikes and bans</h3>
+          <p>Flags first, then strikes: a warning, a kick, then timed bans. Saved across servers, so rejoining doesn't reset them.</p>
+        </article>
+        <article class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e3aa3d" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v5M12 16h.01"/></svg></div>
+          <div class="tier-tag">FULL</div>
+          <h3>Honeypots and spam limits</h3>
+          <p>Fake remotes like GiveCash that only exploiters fire, plus a limiter that stops players flooding your remotes.</p>
+        </article>
+        <article class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e3aa3d" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v16M16 7.5C16 6 14.2 5 12 5S8 6 8 7.5 9.8 10 12 10s4 1 4 2.5S14.2 15 12 15s-4-1-4-2.5"/></svg></div>
+          <div class="tier-tag">FULL</div>
+          <h3>Money Watch</h3>
+          <p>Flags money coming in faster than your game should allow, new accounts farming, and one-sided trades.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <section>
+  <section class="band alt" id="how">
+    <div class="wrap how">
+      <div class="diagram" aria-label="Diagram: players send their position to your server, Bulwark checks it there">
+        <svg viewBox="0 0 440 300" role="img">
+          <rect x="1" y="1" width="438" height="298" rx="10" fill="none" stroke="#262e3c"/>
+          <g>
+            <rect x="24" y="40" width="120" height="44" rx="8" fill="#1c2230" stroke="#323c4e"/>
+            <text x="84" y="67" text-anchor="middle">Player</text>
+            <rect x="24" y="128" width="120" height="44" rx="8" fill="#1c2230" stroke="#323c4e"/>
+            <text x="84" y="155" text-anchor="middle">Player</text>
+            <rect x="24" y="216" width="120" height="44" rx="8" fill="#2a1a1a" stroke="#ef6b5b"/>
+            <text x="84" y="243" text-anchor="middle" style="fill:#ef6b5b">Cheater</text>
+          </g>
+          <g stroke="#5d6779" stroke-width="1.5" fill="none" stroke-dasharray="4 5">
+            <path d="M144 62 C200 62 210 150 262 150"/>
+            <path d="M144 150 L262 150"/>
+            <path d="M144 238 C200 238 210 150 262 150"/>
+          </g>
+          <rect x="262" y="88" width="154" height="124" rx="10" fill="#151a23" stroke="#e3aa3d"/>
+          <text x="339" y="118" text-anchor="middle" class="label">Your server</text>
+          <rect x="280" y="134" width="118" height="30" rx="6" fill="rgba(227,170,61,0.12)" stroke="rgba(227,170,61,0.5)"/>
+          <text x="339" y="154" text-anchor="middle" style="fill:#f3c463">Bulwark</text>
+          <text x="339" y="190" text-anchor="middle">checks · puts back</text>
+          <text x="84" y="26" text-anchor="middle">their computers</text>
+          <text x="339" y="74" text-anchor="middle">only you control this</text>
+        </svg>
+      </div>
+      <div>
+        <div class="head" style="margin-bottom:28px">
+          <div class="eyebrow">How it works</div>
+          <h2>The cheater can't touch the part that judges them</h2>
+        </div>
+        <div class="points">
+          <div class="point"><div class="n">1</div><div><h3>Every player is watched from the server</h3><p>Twice a second, Bulwark looks at where each character really is and how fast it got there.</p></div></div>
+          <div class="point"><div class="n">2</div><div><h3>Your own game moves are allowed</h3><p>Teleports and knockbacks your server does are noticed automatically. One line covers dashes and jump pads.</p></div></div>
+          <div class="point"><div class="n">3</div><div><h3>Caught means put back</h3><p>A cheater lands back where they last stood honestly. Repeat cheaters climb the strike ladder.</p></div></div>
+          <div class="point"><div class="n">4</div><div><h3>Safe Mode first</h3><p>Run it in your game without punishing anyone, check the log, then switch punishments on.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="plans">
     <div class="wrap">
-      <div class="section-head"><h2>What each version catches</h2></div>
+      <div class="head center">
+        <div class="eyebrow">Pricing</div>
+        <h2>Pick a version</h2>
+        <p class="lead">One payment, yours to keep. Upgrade later and you only pay the difference.</p>
+      </div>
+      <div class="tiers">
+        <article class="tier">
+          <h3><span class="dot" style="background:var(--lite)"></span>Lite</h3>
+          <div class="price">$7<small>one time</small></div>
+          <p>The basics. Catches the two most common movement cheats and never punishes anyone by mistake.</p>
+          <ul>
+            <li>Speed check on the ground</li>
+            <li>Noclip check</li>
+            <li>Cheaters are put back</li>
+            <li>Admins in the server get an alert</li>
+            <li>Works with your own teleports and dashes</li>
+          </ul>
+          <button class="btn" data-buy="Lite" type="button">Buy Lite</button>
+        </article>
+        <article class="tier">
+          <h3><span class="dot" style="background:var(--adv)"></span>Advanced</h3>
+          <div class="price">$15<small>one time</small></div>
+          <p>The full movement anticheat, with a strike system that remembers cheaters even if they rejoin.</p>
+          <ul>
+            <li>Everything in Lite, improved</li>
+            <li class="plus">Speed while jumping, fly, teleport</li>
+            <li class="plus">Flags, then strikes: warning, kick, timed bans</li>
+            <li class="plus">Strikes saved across servers</li>
+            <li class="plus">Safe Mode and admin chat commands</li>
+            <li class="plus">Bug-fix updates</li>
+          </ul>
+          <button class="btn" data-buy="Advanced" type="button">Buy Advanced</button>
+        </article>
+        <article class="tier best">
+          <span class="ribbon">Best value</span>
+          <h3><span class="dot" style="background:var(--brass)"></span>FULL</h3>
+          <div class="price">$20<small>one time</small></div>
+          <p>Everything, plus the tools that stop the exploits that wreck game economies. New versions come here first.</p>
+          <ul>
+            <li>Everything in Advanced</li>
+            <li class="plus">Remote spam limiter</li>
+            <li class="plus">Honeypot remotes</li>
+            <li class="plus">Money Watch</li>
+            <li class="plus">Combat, Obby, Racing and Simulator packs</li>
+            <li class="plus">In-game admin panel (F7)</li>
+            <li class="plus">Every update, priority help</li>
+          </ul>
+          <button class="btn primary" data-buy="FULL" type="button">Buy FULL</button>
+        </article>
+      </div>
+      <p class="note">Prices in US dollars. One license per buyer, for your own games.</p>
+    </div>
+  </section>
+
+  <section class="band alt" id="compare-section">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow">Compare</div>
+        <h2>What each version includes</h2>
+      </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Check</th><th class="c">Lite</th><th class="c">Advanced</th><th class="c">FULL</th></tr></thead>
+          <thead><tr><th>Check or tool</th><th class="c">Lite</th><th class="c">Advanced</th><th class="c">FULL</th></tr></thead>
           <tbody id="compare"></tbody>
         </table>
       </div>
     </div>
   </section>
 
-  <section>
+  <section class="band" id="buying">
     <div class="wrap">
-      <div class="section-head"><h2>How buying works</h2></div>
+      <div class="head">
+        <div class="eyebrow">Buying</div>
+        <h2>From Buy to protected in four steps</h2>
+      </div>
       <div class="steps">
         <div class="step"><div class="n">Step 1</div><h3>Pick a version</h3><p>Press Buy on Lite, Advanced or FULL.</p></div>
         <div class="step"><div class="n">Step 2</div><h3>Pay</h3><p>Join the Discord and message the owner with the version you want.</p></div>
-        <div class="step"><div class="n">Step 3</div><h3>Get your file</h3><p>You get the model file and a setup guide, plus your buyer role and help channel.</p></div>
-        <div class="step"><div class="n">Step 4</div><h3>Install</h3><p>Drag it into ServerScriptService, put your user id in the Config, publish.</p></div>
+        <div class="step"><div class="n">Step 3</div><h3>Get your file</h3><p>You get the model file, the setup guide, your buyer role and the help channel.</p></div>
+        <div class="step"><div class="n">Step 4</div><h3>Install</h3><p>Drag it into ServerScriptService, put your user id in the Config and publish.</p></div>
       </div>
     </div>
   </section>
 
-  <section>
+  <section class="band alt" id="faq">
     <div class="wrap">
-      <div class="section-head"><h2>Questions</h2></div>
+      <div class="head center">
+        <div class="eyebrow">FAQ</div>
+        <h2>Questions</h2>
+      </div>
       <div class="faq">
         <details><summary>Does it work with my game?</summary><p>Any Roblox game with normal characters. Run it in Safe Mode for a few days first: cheaters are still put back, but nobody is punished while you check the log.</p></details>
         <details><summary>My players get flagged for my dash or jump pad.</summary><p>Add one line on the server when it happens: <code>Bulwark.Grace(player, 3)</code>. Teleports and knockbacks your server already does are noticed automatically.</p></details>
@@ -251,7 +282,23 @@ footer .wrap { padding-block: 24px; display: flex; flex-wrap: wrap; gap: 12px; j
         <details><summary>Does it slow my game down?</summary><p>No. It checks each player twice a second on the server.</p></details>
         <details><summary>Can cheaters read the code?</summary><p>No. Server scripts are never sent to players. Only you have the file.</p></details>
         <details><summary>Does it stop every cheat?</summary><p>Nothing does. Bulwark covers movement and the common exploits; your own remotes should still check what players send them.</p></details>
+        <details><summary>Can I upgrade later?</summary><p>Yes. Message the owner on Discord and you only pay the difference between versions.</p></details>
         <details><summary>Refunds?</summary><p>A file can't be returned, so there are no refunds after download. If it doesn't work in your game, ask in the help channel and we'll fix it with you.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>Ready to protect your game?</h2>
+          <p>Start with Lite for $7, or get everything with FULL for $20.</p>
+        </div>
+        <div class="row">
+          <a class="btn primary" href="#plans">See pricing</a>
+          <a class="btn" href="https://discord.gg/NStajb68W5" target="_blank" rel="noopener">Join the Discord</a>
+        </div>
       </div>
     </div>
   </section>
@@ -259,8 +306,45 @@ footer .wrap { padding-block: 24px; display: flex; flex-wrap: wrap; gap: 12px; j
 
 <footer>
   <div class="wrap">
-    <span>The Forgotten Studio's · one license per buyer, for your own games</span>
-    <a href="https://discord.gg/NStajb68W5" target="_blank" rel="noopener">discord.gg/NStajb68W5</a>
+    <div>
+      <a class="logo" href="./">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="none" stroke="#e3aa3d" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span>The Forgotten Store</span>
+      </a>
+      <p class="small">Tools for Roblox developers, made by The Forgotten Studio's, the team behind The Forgotten Mines.</p>
+    </div>
+    <div>
+      <h4>Bulwark</h4>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#plans">Pricing</a></li>
+        <li><a href="#compare-section">Compare</a></li>
+        <li><a href="guide.html">Setup guide</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Store</h4>
+      <ul>
+        <li><a href="store.html">Browse everything</a></li>
+        <li><a href="store.html#roblox">Roblox models</a></li>
+        <li><a href="store.html#scripts">Scripts</a></li>
+        <li><a href="post.html">Post an item</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#buying">How buying works</a></li>
+        <li><a href="https://discord.gg/NStajb68W5" target="_blank" rel="noopener">Discord</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="legal">
+    <div class="wrap">
+      <span>© 2026 The Forgotten Studio's</span>
+      <span>Not affiliated with Roblox Corporation.</span>
+    </div>
   </div>
 </footer>
 
@@ -269,7 +353,7 @@ footer .wrap { padding-block: 24px; display: flex; flex-wrap: wrap; gap: 12px; j
     <h3 id="buyTitle">Buy Bulwark</h3>
     <ol>
       <li><b>Join the Discord</b> with the button below.</li>
-      <li><b>Message the owner</b> with this text (copy it):</li>
+      <li><b>Message the owner</b> with this text:</li>
     </ol>
     <div class="copyrow"><span id="buyText"></span><button class="btn" id="copyBtn" type="button">Copy</button></div>
     <ol start="3">
@@ -283,42 +367,6 @@ footer .wrap { padding-block: 24px; display: flex; flex-wrap: wrap; gap: 12px; j
   </div>
 </div>
 
-<script>
-// When a shop site (Payhip, Gumroad, Ko-fi) is set up, paste each product's link here and the Buy buttons go straight to it.
-const CHECKOUT = { Lite: "", Advanced: "", FULL: "" };
-const PRICES = { Lite: 7, Advanced: 15, FULL: 20 };
-
-const ROWS = [
-  ["Speed on the ground", 1, 1, 1], ["Noclip (through walls)", 1, 1, 1], ["Speed while jumping", 0, 1, 1],
-  ["Fly", 0, 1, 1], ["Teleport", 0, 1, 1], ["Flags, strikes and timed bans (saved)", 0, 1, 1],
-  ["Admin chat commands", 0, 1, 1], ["Remote spam limiter", 0, 0, 1], ["Honeypot remotes", 0, 0, 1],
-  ["Money Watch", 0, 0, 1], ["Combat, Obby, Racing, Simulator packs", 0, 0, 1], ["Admin panel (F7)", 0, 0, 1],
-  ["Permanent and alt-account bans (optional)", 0, 0, 1],
-];
-document.getElementById("compare").innerHTML = ROWS.map(([name, ...t]) =>
-  `<tr><td>${name}</td>${t.map(v => `<td class="c ${v ? "yes" : "no"}">${v ? "✓" : "–"}</td>`).join("")}</tr>`).join("");
-
-const overlay = document.getElementById("buy");
-const buyText = document.getElementById("buyText");
-const copyBtn = document.getElementById("copyBtn");
-document.querySelectorAll("[data-buy]").forEach(btn => btn.addEventListener("click", () => {
-  const tier = btn.dataset.buy;
-  if (CHECKOUT[tier]) { window.location.href = CHECKOUT[tier]; return; }
-  document.getElementById("buyTitle").textContent = `Buy Bulwark ${tier} ($${PRICES[tier]})`;
-  buyText.textContent = `Hi! I'd like to buy Bulwark ${tier} ($${PRICES[tier]}).`;
-  copyBtn.textContent = "Copy";
-  overlay.hidden = false;
-  copyBtn.focus();
-}));
-copyBtn.addEventListener("click", () => {
-  const done = () => { copyBtn.textContent = "Copied"; };
-  const fallback = () => { const r = document.createRange(); r.selectNodeContents(buyText); const s = getSelection(); s.removeAllRanges(); s.addRange(r); copyBtn.textContent = "Selected: press Ctrl+C"; };
-  try { navigator.clipboard.writeText(buyText.textContent).then(done, fallback); } catch { fallback(); }
-});
-const close = () => { overlay.hidden = true; };
-document.getElementById("closeBuy").addEventListener("click", close);
-overlay.addEventListener("click", e => { if (e.target === overlay) close(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && !overlay.hidden) close(); });
-</script>
+<script src="site.js"></script>
 </body>
 </html>

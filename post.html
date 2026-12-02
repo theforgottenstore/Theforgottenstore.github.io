@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Post an item · The Forgotten Store</title>
+<meta name="theme-color" content="#0b0e13">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="./">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="none" stroke="#e3aa3d" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>The Forgotten Store<small>post an item</small></span>
+    </a>
+    <nav class="nav" aria-label="Main"><a href="store.html">Store</a><a href="./">Home</a></nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding-block:56px 96px;display:grid;gap:28px;max-width:860px">
+  <div class="head" style="margin:0">
+    <div class="eyebrow">For the store owner</div>
+    <h1 style="font-size:clamp(30px,4.5vw,44px)">Post an item</h1>
+    <p class="lead">Fill this in, then save it on GitHub in three clicks. Only you can save, because GitHub asks for your login. The item shows up in the store about a minute later.</p>
+  </div>
+
+  <div class="callout"><b>Got a picture?</b> Upload it first: <a href="https://github.com/Reaper6717/reaper6717.github.io/upload/main/images" target="_blank" rel="noopener">Upload a picture to GitHub</a> → drag the file in → <b>Commit changes</b>. Then type its file name below (for example <code>sword.png</code>). Wide pictures (16 by 10) look best.</div>
+
+  <form class="form" id="f">
+    <label>Name <input id="name" required maxlength="80" placeholder="Low-poly Mining Cart"></label>
+    <div class="two">
+      <label>Section
+        <select id="category">
+          <option value="roblox">3D models for Roblox</option>
+          <option value="unreal">Unreal Engine assets</option>
+          <option value="scripts">Scripts and systems</option>
+          <option value="ui">UI kits</option>
+          <option value="vfx">VFX and animations</option>
+          <option value="maps">Maps and builds</option>
+          <option value="other">Other</option>
+        </select>
+      </label>
+      <label>Price in dollars <small>0 = free</small><input id="price" type="number" min="0" step="0.01" value="5" required></label>
+    </div>
+    <label>Description <textarea id="description" maxlength="300" placeholder="Game-ready mining cart with working wheels, 2k triangles, Roblox-ready textures."></textarea></label>
+    <div class="two">
+      <label>Picture file name <small>leave empty for a plain picture</small><input id="image" placeholder="mining-cart.png"></label>
+      <label>Tags <small>separate with commas</small><input id="tags" placeholder="Roblox, Low-poly, Vehicle"></label>
+    </div>
+    <label>Checkout link <small>optional: your Payhip or Gumroad link for this item. Empty = buyers message you on Discord.</small><input id="buy" type="url" placeholder="https://payhip.com/b/..."></label>
+    <label class="check"><input id="isnew" type="checkbox" checked> Show a "New" badge</label>
+    <div class="row" style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn primary" type="submit">1. Make the new store list</button>
+    </div>
+  </form>
+
+  <div id="result" hidden style="display:grid;gap:14px">
+    <h2 style="font-size:24px">Your new store list is ready</h2>
+    <ol class="prose" style="max-width:none;padding-left:20px">
+      <li>Press <b>Copy</b>.</li>
+      <li>Press <b>Open the store list on GitHub</b>. Click inside the text, press <b>Ctrl+A</b>, then <b>Ctrl+V</b> to replace everything.</li>
+      <li>Press <b>Commit changes</b> (top right on GitHub), then <b>Commit changes</b> again.</li>
+    </ol>
+    <div class="row" style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn primary" id="copy" type="button">Copy</button>
+      <a class="btn" href="https://github.com/Reaper6717/reaper6717.github.io/edit/main/products.json" target="_blank" rel="noopener">Open the store list on GitHub</a>
+    </div>
+    <div class="output" id="out"></div>
+  </div>
+
+  <div class="callout"><b>Changing or removing an item later:</b> open the store list on GitHub and edit its lines, or delete its whole block between <code>{</code> and <code>},</code>. Items show newest first.</div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "item";
+$("f").addEventListener("submit", async e => {
+  e.preventDefault();
+  let list = [];
+  try { list = await (await fetch("products.json", { cache: "no-store" })).json(); } catch { list = []; }
+  if (!Array.isArray(list)) list = [];
+  let id = slug($("name").value);
+  while (list.some(p => p.id === id)) id += "-2";
+  const img = $("image").value.trim();
+  const item = {
+    id,
+    name: $("name").value.trim(),
+    category: $("category").value,
+    price: Math.max(0, Number($("price").value) || 0),
+    image: img ? (img.includes("/") ? img : `images/${img}`) : "",
+    description: $("description").value.trim(),
+    tags: $("tags").value.split(",").map(t => t.trim()).filter(Boolean).slice(0, 6),
+    buy: $("buy").value.trim(),
+    new: $("isnew").checked,
+  };
+  $("out").textContent = JSON.stringify([item, ...list], null, 2) + "\n";
+  $("result").hidden = false;
+  $("copy").textContent = "Copy";
+  $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+$("copy").addEventListener("click", () => {
+  const select = () => { const r = document.createRange(); r.selectNodeContents($("out")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $("copy").textContent = "Selected: press Ctrl+C"; };
+  try { navigator.clipboard.writeText($("out").textContent).then(() => { $("copy").textContent = "Copied"; }, select); } catch { select(); }
+});
+</script>
+</body>
+</html>

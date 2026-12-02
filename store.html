@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Store · The Forgotten Store</title>
+<meta name="description" content="3D models for Roblox, Unreal Engine assets, scripts, UI kits, VFX and maps by The Forgotten Studio's.">
+<meta property="og:title" content="The Forgotten Store">
+<meta property="og:description" content="3D models, scripts and assets for Roblox and Unreal Engine.">
+<meta name="theme-color" content="#0b0e13">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z' fill='%230b0e13' stroke='%23e3aa3d' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="./">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="none" stroke="#e3aa3d" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#e3aa3d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>The Forgotten Store<small>by The Forgotten Studio's</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="store.html" aria-current="page">Store</a>
+      <a href="./#features">Bulwark</a>
+      <a href="./#plans">Pricing</a>
+      <a href="guide.html">Setup guide</a>
+      <a href="./#faq">FAQ</a>
+    </nav>
+    <a class="btn primary cta-btn" href="https://discord.gg/NStajb68W5" target="_blank" rel="noopener">Discord</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav">Menu</button>
+  </div>
+  <div class="mobile-nav" id="mnav">
+    <a href="store.html">Store</a>
+    <a href="./#features">Bulwark</a>
+    <a href="./#plans">Pricing</a>
+    <a href="guide.html">Setup guide</a>
+    <a href="./#faq">FAQ</a>
+    <a href="https://discord.gg/NStajb68W5" target="_blank" rel="noopener">Discord</a>
+  </div>
+</header>
+
+<main>
+  <section class="band">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow">The store</div>
+        <h1 style="font-size:clamp(34px,5vw,52px)">3D models, scripts and assets</h1>
+        <p class="lead">For Roblox and Unreal Engine. Pick a section, or browse everything.</p>
+      </div>
+      <div class="tabs" id="tabs" role="toolbar" aria-label="Store sections"></div>
+      <div class="items" id="catalog"><p class="empty">Loading the store…</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="legal">
+    <div class="wrap">
+      <span>© 2026 The Forgotten Studio's · <a href="./">Home</a> · <a href="https://discord.gg/NStajb68W5" target="_blank" rel="noopener">Discord</a></span>
+      <span>Not affiliated with Roblox Corporation or Epic Games.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="overlay" id="buy" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="buyTitle">
+    <h3 id="buyTitle">Buy</h3>
+    <ol>
+      <li><b>Join the Discord</b> with the button below.</li>
+      <li><b>Message the owner</b> with this text:</li>
+    </ol>
+    <div class="copyrow"><span id="buyText"></span><button class="btn" id="copyBtn" type="button">Copy</button></div>
+    <ol start="3">
+      <li><b>Pay</b> the way the owner tells you.</li>
+      <li><b>Get your files</b> and your buyer role.</li>
+    </ol>
+    <div class="row">
+      <a class="btn primary" href="https://discord.gg/NStajb68W5" target="_blank" rel="noopener">Join the Discord</a>
+      <button class="btn" id="closeBuy" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="site.js"></script>
+</body>
+</html>

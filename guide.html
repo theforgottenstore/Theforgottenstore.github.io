@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Setup guide · The Forgotten Store</title>
+<meta name="description" content="How to install and set up Bulwark AntiCheat in your Roblox game in about 5 minutes.">
+<meta name="theme-color" content="#0b0e13">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z' fill='%230b0e13' stroke='%23e3aa3d' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="./">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="none" stroke="#e3aa3d" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#e3aa3d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>The Forgotten Store<small>by The Forgotten Studio's</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="store.html">Store</a>
+      <a href="./#features">Bulwark</a>
+      <a href="./#plans">Pricing</a>
+      <a href="guide.html" aria-current="page">Setup guide</a>
+      <a href="./#faq">FAQ</a>
+    </nav>
+    <a class="btn primary cta-btn" href="./#plans">Get Bulwark</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav">Menu</button>
+  </div>
+  <div class="mobile-nav" id="mnav">
+    <a href="store.html">Store</a>
+    <a href="./#features">Bulwark</a>
+    <a href="./#plans">Pricing</a>
+    <a href="guide.html">Setup guide</a>
+    <a href="./#faq">FAQ</a>
+  </div>
+</header>
+
+<main class="wrap doc">
+  <nav class="toc" aria-label="On this page">
+    <a href="#install">1. Install</a>
+    <a href="#settings">2. Settings</a>
+    <a href="#safe">3. Safe Mode</a>
+    <a href="#moves">4. Your game's moves</a>
+    <a href="#commands">5. Commands</a>
+    <a href="#full">6. FULL tools</a>
+    <a href="#know">7. Good to know</a>
+  </nav>
+  <article class="prose">
+    <div class="eyebrow">Bulwark AntiCheat</div>
+    <h1>Setup guide</h1>
+    <p>Setup takes about 5 minutes. This is the same guide that comes in your download.</p>
+
+    <h2 id="install">1. Install</h2>
+    <ol>
+      <li>Open your game in Roblox Studio.</li>
+      <li>Drag the <code>.rbxmx</code> file from your download into the Studio window, or right-click <b>ServerScriptService</b> → <b>Insert from File</b>.</li>
+      <li>Make sure the <b>Bulwark</b> script is inside <b>ServerScriptService</b>.</li>
+      <li>Turn on <b>Game Settings → Security → Enable Studio Access to API Services</b>. Advanced and FULL save strikes with it.</li>
+      <li>Publish your game.</li>
+    </ol>
+
+    <h2 id="settings">2. Settings</h2>
+    <p>Everything is in the <code>Config</code> module inside Bulwark. Every number has a comment next to it.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Setting</th><th>What to put</th></tr></thead>
+      <tbody>
+        <tr><td><code>Owners</code></td><td>Your Roblox user id (it's in the link of your Roblox profile). Example: <code>Owners = { 123456789 }</code></td></tr>
+        <tr><td><code>Admins</code></td><td>Other people's user ids who can use the admin tools</td></tr>
+        <tr><td><code>AdminGroup</code></td><td>Or your group's id and the lowest rank that counts as admin</td></tr>
+        <tr><td><code>SafeMode</code></td><td>Leave it <code>true</code> for your first days</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="safe">3. Safe Mode</h2>
+    <p>Every game moves differently. With Safe Mode on, cheaters are still put back and logged, but nobody is warned, kicked or banned.</p>
+    <ol>
+      <li>Play your game normally for a few days with Safe Mode on.</li>
+      <li>Check the log: the output window in Studio, <code>/ac log</code> in game, or the F7 panel in FULL.</li>
+      <li>If honest players show up, your game moves them in a way Bulwark doesn't know about. See step 4.</li>
+      <li>When the log only shows cheaters, set <code>SafeMode = false</code>.</li>
+    </ol>
+
+    <h2 id="moves">4. Your game's own moves</h2>
+    <p>Teleports and knockbacks done on the <b>server</b> are noticed automatically. Things done on the <b>client</b> (a dash, a jump pad, a client cutscene) need one line on the server:</p>
+<pre><code>local Bulwark = require(game.ServerScriptService.Bulwark.API)
+Bulwark.Grace(player, 3)          -- 3 seconds of free movement
+Bulwark.SetExempt(player, true)   -- off until you turn it back on</code></pre>
+    <p>Walls players may walk through (secret doors, fake walls): give the part the CollectionService tag <code>BulwarkPassable</code>.</p>
+
+    <h2 id="commands">5. Commands (Advanced and FULL)</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Command</th><th>Does</th></tr></thead>
+      <tbody>
+        <tr><td><code>/ac log</code></td><td>The last flags in this server</td></tr>
+        <tr><td><code>/ac strikes &lt;name or id&gt;</code></td><td>Someone's strikes and ban</td></tr>
+        <tr><td><code>/ac pardon &lt;name or id&gt;</code></td><td>Wipe their strikes and lift the ban</td></tr>
+        <tr><td><code>/ac strike &lt;name&gt;</code></td><td>Give them their next strike now</td></tr>
+        <tr><td><code>/ac allow &lt;name&gt;</code> · <code>/ac deny &lt;name&gt;</code></td><td>Let them move freely in this server, or check them again</td></tr>
+      </tbody>
+    </table></div>
+    <p>The strike ladder is <code>Config.Ladder</code>: a warning, a kick, a 24-hour ban, then a 1-week ban. Three flags within 2 minutes make one strike, so one laggy moment never punishes anyone.</p>
+
+    <h2 id="full">6. FULL tools</h2>
+    <p><b>Money Watch</b> watches your leaderstats money (<code>Config.Money.Stat</code>, default <code>"Cash"</code>) and flags big or fast gains. It never punishes. For better reports:</p>
+<pre><code>Bulwark.ReportCash(player, 500, "Daily reward")
+Bulwark.ReportTransfer(giver, receiver, amountGiven, valueGotBack)</code></pre>
+    <p><b>Game packs</b> return <code>true</code> when the action is allowed. If they return <code>false</code>, don't do the action.</p>
+<pre><code>-- Combat: before dealing damage
+if Bulwark.Combat.CheckHit(attacker, victim, { range = 8, cooldown = 0.5, damage = dmg, maxDamage = 30, weapon = "Sword", sight = true }) then
+	humanoid:TakeDamage(dmg)
+end
+-- Obby: when a checkpoint is touched
+if Bulwark.Obby.Reached(player, stage) then saveStage(player, stage) end
+-- Racing: checkpoints in order; car speed via the seat attribute BulwarkMaxSpeed
+Bulwark.Racing.Checkpoint(player, index, count)
+-- Simulator: anything a script could do faster than a person
+if Bulwark.Simulator.Gain(player, "clicks", 1, 600) then giveCoins(player) end</code></pre>
+    <p><b>Admin panel:</b> owners and admins press <b>F7</b> in game.</p>
+
+    <h2 id="know">7. Good to know</h2>
+    <ul>
+      <li><b>Nothing catches every cheat.</b> Bulwark judges only what the server can see, so a cheat program can't switch it off, but your own remotes should still check what players send them.</li>
+      <li><b>In Studio</b> nothing is saved and nobody is really banned, so you can test safely.</li>
+      <li><b>Bans</b> use Roblox's ban system and show under Creator Hub → Moderation → Bans.</li>
+      <li>Your copy is licensed to you. Please don't share or resell it.</li>
+    </ul>
+    <div class="callout">Stuck? Ask in the buyers' help channel on <a href="https://discord.gg/NStajb68W5" target="_blank" rel="noopener">the Discord</a>.</div>
+  </article>
+</main>
+
+<footer>
+  <div class="legal">
+    <div class="wrap">
+      <span>© 2026 The Forgotten Studio's · <a href="./">Home</a> · <a href="store.html">Store</a></span>
+      <span>Not affiliated with Roblox Corporation.</span>
+    </div>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
