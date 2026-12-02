@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Bulwark AntiCheat for Roblox: Lite, Advanced and FULL. Server-side checks for speed, noclip, fly, teleport and exploits.">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Forgotten Studio Store</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one centred column; a hero with the shield, three tier cards side by side (stacked on phones), then a
+   compare grid, a 4-step buying strip and the FAQ. One look on purpose: a dark steel console with one brass accent. */
+:root {
+  --bg: #0e1116;
+  --panel: #151a22;
+  --panel-2: #1b212b;
+  --line: #2a3240;
+  --fg: #e6e9ef;
+  --muted: #9aa3b2;
+  --brass: #e0a83a;
+  --brass-ink: #1a1305;
+  --lite: #3fbf8f;
+  --adv: #4f8fe6;
+  --full: #e0a83a;
+  --font-display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: 0.01em; text-wrap: balance; margin: 0; }
+a { color: var(--brass); }
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; border-radius: 6px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+
+/* top bar */
+.bar { border-bottom: 1px solid var(--line); }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 18px; display: flex; align-items: center; gap: 10px; }
+.brand svg { width: 22px; height: 22px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 600 15px var(--font-body); border-radius: 8px; padding: 11px 18px; border: 1px solid var(--line); background: var(--panel-2); color: var(--fg); text-decoration: none; cursor: pointer; transition: transform .12s ease, background .12s ease; }
+.btn:hover { background: #222a36; transform: translateY(-1px); }
+.btn.primary { background: var(--brass); color: var(--brass-ink); border-color: var(--brass); }
+.btn.primary:hover { background: #ebb64d; }
+
+/* hero */
+.hero { padding-block: 64px 40px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; }
+.hero h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.05; margin-block: 12px 16px; }
+.hero h1 em { font-style: normal; color: var(--brass); }
+.hero p { color: var(--muted); max-width: 56ch; margin: 0 0 24px; font-size: 17px; }
+.hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.console { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; font-family: var(--font-mono); font-size: 13px; line-height: 1.7; min-width: 0; overflow-x: auto; }
+.console .t { color: var(--muted); }
+.console .w { color: var(--brass); }
+.console .ok { color: var(--lite); }
+.console .x { color: #ef6b5b; }
+
+/* tiers */
+section { padding-block: 40px; }
+.section-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+.section-head h2 { font-size: clamp(26px, 4vw, 34px); }
+.tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.tier { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.tier.best { border-color: var(--full); box-shadow: 0 0 0 1px var(--full) inset; }
+.tier .tag { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pill { font: 600 11px var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 8px; border-radius: 999px; }
+.tier h3 { font-size: 24px; display: flex; align-items: center; gap: 10px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.price { font-family: var(--font-display); font-size: 44px; font-weight: 700; line-height: 1; }
+.price small { font: 500 14px var(--font-body); color: var(--muted); margin-left: 6px; }
+.tier p { color: var(--muted); margin: 0; }
+.tier ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; flex: 1; }
+.tier li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; font-size: 15px; }
+.tier li::before { content: "✓"; color: var(--lite); font-weight: 700; }
+.tier li.plus::before { content: "+"; color: var(--brass); }
+.tier .btn { width: 100%; }
+.lines { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+
+/* compare */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 15px; }
+th, td { padding: 12px 16px; border-bottom: 1px solid var(--line); text-align: left; }
+th { font: 600 13px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); background: var(--panel); }
+td.c, th.c { text-align: center; width: 120px; }
+tr:last-child td { border-bottom: 0; }
+.yes { color: var(--lite); font-weight: 700; }
+.no { color: #4a5363; }
+
+/* steps */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.step { border-top: 2px solid var(--line); padding-top: 14px; min-width: 0; }
+.step .n { font: 500 13px var(--font-mono); color: var(--brass); }
+.step h3 { font-size: 18px; margin-block: 6px; }
+.step p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* faq */
+.faq { display: grid; gap: 8px; }
+details { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
+summary { cursor: pointer; font-weight: 600; }
+details p { color: var(--muted); margin: 10px 0 0; }
+code { font-family: var(--font-mono); font-size: 0.92em; background: var(--panel-2); padding: 1px 6px; border-radius: 4px; }
+
+footer { border-top: 1px solid var(--line); margin-top: 40px; }
+footer .wrap { padding-block: 24px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; color: var(--muted); font-size: 14px; }
+
+/* buy panel */
+.overlay { position: fixed; inset: 0; background: rgba(5, 7, 10, 0.72); display: grid; place-items: center; padding: 16px; z-index: 20; }
+.sheet { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; width: min(520px, 100%); padding: 24px; display: grid; gap: 16px; max-height: 90vh; overflow-y: auto; }
+.sheet h3 { font-size: 22px; }
+.sheet ol { margin: 0; padding-left: 20px; display: grid; gap: 10px; color: var(--muted); }
+.sheet ol b { color: var(--fg); }
+.copyrow { display: flex; gap: 8px; align-items: center; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 8px 8px 12px; }
+.copyrow span { flex: 1; min-width: 0; font-family: var(--font-mono); font-size: 13px; overflow-wrap: anywhere; user-select: all; }
+.copyrow .btn { padding: 7px 12px; font-size: 13px; }
+.sheet .row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; padding-block: 40px 24px; }
+  .tiers { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) { .steps { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="none" stroke="#e0a83a" stroke-width="2" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#e0a83a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Forgotten Studio Store
+    </div>
+    <a class="btn" href="https://discord.gg/NStajb68W5" target="_blank" rel="noopener">Join the Discord</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow">Bulwark AntiCheat · for Roblox</div>
+      <h1>Stop cheaters <em>on the server</em>, where they can't switch it off.</h1>
+      <p>Bulwark watches every player from your game's server twice a second. Speed hackers, noclippers, flyers and fake-remote exploiters get caught and put back, and you decide what happens next.</p>
+      <div class="ctas">
+        <a class="btn primary" href="#plans">See the three versions</a>
+        <a class="btn" href="https://discord.gg/NStajb68W5" target="_blank" rel="noopener">Ask a question</a>
+      </div>
+    </div>
+    <div class="console" aria-label="Example of what Bulwark writes to your server log">
+      <div class="t">[Bulwark] FULL 1.0.0 running</div>
+      <div><span class="w">19:42:07</span> @speedy_kid speed: 74 studs/s on foot (limit 27)</div>
+      <div><span class="w">19:42:09</span> @speedy_kid <span class="x">STRIKE 1</span> (a warning)</div>
+      <div><span class="w">19:43:30</span> @wall_walker noclip: walked through a wall</div>
+      <div><span class="w">19:44:02</span> @free_cash honeypot: fired the fake remote GiveCash</div>
+      <div><span class="w">19:44:02</span> @free_cash <span class="x">STRIKE 3</span> (a 24-hour ban)</div>
+      <div class="ok">✓ 18 other players: nothing flagged</div>
+    </div>
+  </div>
+
+  <section id="plans">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Pick a version</h2>
+        <div class="eyebrow">One payment · yours to keep · upgrade for the difference</div>
+      </div>
+      <div class="tiers">
+        <article class="tier">
+          <div class="tag"><h3><span class="dot" style="background:var(--lite)"></span>Lite</h3></div>
+          <div class="price">$7<small>one time</small></div>
+          <p>The basics. Catches the two most common movement cheats and never punishes anyone by mistake.</p>
+          <ul>
+            <li>Speed check on the ground</li>
+            <li>Noclip check (walking through walls)</li>
+            <li>Cheaters are put back where they were</li>
+            <li>Admins in the server get an alert</li>
+            <li>Works with your own teleports and dashes</li>
+          </ul>
+          <div class="lines">5-minute setup · guide included</div>
+          <button class="btn" data-buy="Lite" type="button">Buy Lite</button>
+        </article>
+        <article class="tier">
+          <div class="tag"><h3><span class="dot" style="background:var(--adv)"></span>Advanced</h3></div>
+          <div class="price">$15<small>one time</small></div>
+          <p>The full movement anticheat with a strike system that remembers cheaters, even if they rejoin.</p>
+          <ul>
+            <li>Everything in Lite, improved</li>
+            <li class="plus">Speed while jumping, fly and teleport checks</li>
+            <li class="plus">Flags first, then strikes: warning, kick, timed bans</li>
+            <li class="plus">Strikes saved across servers, forgiven over time</li>
+            <li class="plus">Safe Mode to test your game first</li>
+            <li class="plus">Admin chat commands and bug-fix updates</li>
+          </ul>
+          <div class="lines">Uses Roblox's own ban system</div>
+          <button class="btn" data-buy="Advanced" type="button">Buy Advanced</button>
+        </article>
+        <article class="tier best">
+          <div class="tag"><h3><span class="dot" style="background:var(--full)"></span>FULL</h3><span class="pill" style="background:var(--brass);color:var(--brass-ink)">Best value</span></div>
+          <div class="price">$20<small>one time</small></div>
+          <p>Everything, plus the tools that stop the exploits that wreck game economies. New versions come here first.</p>
+          <ul>
+            <li>Everything in Advanced</li>
+            <li class="plus">Remote spam limiter</li>
+            <li class="plus">Honeypot remotes that catch exploiters on the spot</li>
+            <li class="plus">Money Watch: flags money coming in too fast</li>
+            <li class="plus">Combat, Obby, Racing and Simulator packs</li>
+            <li class="plus">In-game admin panel (F7)</li>
+            <li class="plus">Every update, priority help</li>
+          </ul>
+          <div class="lines">Optional permanent and alt-account bans</div>
+          <button class="btn primary" data-buy="FULL" type="button">Buy FULL</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head"><h2>What each version catches</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Check</th><th class="c">Lite</th><th class="c">Advanced</th><th class="c">FULL</th></tr></thead>
+          <tbody id="compare"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head"><h2>How buying works</h2></div>
+      <div class="steps">
+        <div class="step"><div class="n">Step 1</div><h3>Pick a version</h3><p>Press Buy on Lite, Advanced or FULL.</p></div>
+        <div class="step"><div class="n">Step 2</div><h3>Pay</h3><p>Join the Discord and message the owner with the version you want.</p></div>
+        <div class="step"><div class="n">Step 3</div><h3>Get your file</h3><p>You get the model file and a setup guide, plus your buyer role and help channel.</p></div>
+        <div class="step"><div class="n">Step 4</div><h3>Install</h3><p>Drag it into ServerScriptService, put your user id in the Config, publish.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head"><h2>Questions</h2></div>
+      <div class="faq">
+        <details><summary>Does it work with my game?</summary><p>Any Roblox game with normal characters. Run it in Safe Mode for a few days first: cheaters are still put back, but nobody is punished while you check the log.</p></details>
+        <details><summary>My players get flagged for my dash or jump pad.</summary><p>Add one line on the server when it happens: <code>Bulwark.Grace(player, 3)</code>. Teleports and knockbacks your server already does are noticed automatically.</p></details>
+        <details><summary>Will it ban someone by mistake?</summary><p>Lite never punishes. In Advanced and FULL it takes 3 flags within 2 minutes to make one strike, and the first strike is only a warning.</p></details>
+        <details><summary>Does it slow my game down?</summary><p>No. It checks each player twice a second on the server.</p></details>
+        <details><summary>Can cheaters read the code?</summary><p>No. Server scripts are never sent to players. Only you have the file.</p></details>
+        <details><summary>Does it stop every cheat?</summary><p>Nothing does. Bulwark covers movement and the common exploits; your own remotes should still check what players send them.</p></details>
+        <details><summary>Refunds?</summary><p>A file can't be returned, so there are no refunds after download. If it doesn't work in your game, ask in the help channel and we'll fix it with you.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>The Forgotten Studio's · one license per buyer, for your own games</span>
+    <a href="https://discord.gg/NStajb68W5" target="_blank" rel="noopener">discord.gg/NStajb68W5</a>
+  </div>
+</footer>
+
+<div class="overlay" id="buy" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="buyTitle">
+    <h3 id="buyTitle">Buy Bulwark</h3>
+    <ol>
+      <li><b>Join the Discord</b> with the button below.</li>
+      <li><b>Message the owner</b> with this text (copy it):</li>
+    </ol>
+    <div class="copyrow"><span id="buyText"></span><button class="btn" id="copyBtn" type="button">Copy</button></div>
+    <ol start="3">
+      <li><b>Pay</b> the way the owner tells you.</li>
+      <li><b>Get your file</b>, setup guide and buyer role.</li>
+    </ol>
+    <div class="row">
+      <a class="btn primary" href="https://discord.gg/NStajb68W5" target="_blank" rel="noopener">Join the Discord</a>
+      <button class="btn" id="closeBuy" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// When a shop site (Payhip, Gumroad, Ko-fi) is set up, paste each product's link here and the Buy buttons go straight to it.
+const CHECKOUT = { Lite: "", Advanced: "", FULL: "" };
+const PRICES = { Lite: 7, Advanced: 15, FULL: 20 };
+
+const ROWS = [
+  ["Speed on the ground", 1, 1, 1], ["Noclip (through walls)", 1, 1, 1], ["Speed while jumping", 0, 1, 1],
+  ["Fly", 0, 1, 1], ["Teleport", 0, 1, 1], ["Flags, strikes and timed bans (saved)", 0, 1, 1],
+  ["Admin chat commands", 0, 1, 1], ["Remote spam limiter", 0, 0, 1], ["Honeypot remotes", 0, 0, 1],
+  ["Money Watch", 0, 0, 1], ["Combat, Obby, Racing, Simulator packs", 0, 0, 1], ["Admin panel (F7)", 0, 0, 1],
+  ["Permanent and alt-account bans (optional)", 0, 0, 1],
+];
+document.getElementById("compare").innerHTML = ROWS.map(([name, ...t]) =>
+  `<tr><td>${name}</td>${t.map(v => `<td class="c ${v ? "yes" : "no"}">${v ? "✓" : "–"}</td>`).join("")}</tr>`).join("");
+
+const overlay = document.getElementById("buy");
+const buyText = document.getElementById("buyText");
+const copyBtn = document.getElementById("copyBtn");
+document.querySelectorAll("[data-buy]").forEach(btn => btn.addEventListener("click", () => {
+  const tier = btn.dataset.buy;
+  if (CHECKOUT[tier]) { window.location.href = CHECKOUT[tier]; return; }
+  document.getElementById("buyTitle").textContent = `Buy Bulwark ${tier} ($${PRICES[tier]})`;
+  buyText.textContent = `Hi! I'd like to buy Bulwark ${tier} ($${PRICES[tier]}).`;
+  copyBtn.textContent = "Copy";
+  overlay.hidden = false;
+  copyBtn.focus();
+}));
+copyBtn.addEventListener("click", () => {
+  const done = () => { copyBtn.textContent = "Copied"; };
+  const fallback = () => { const r = document.createRange(); r.selectNodeContents(buyText); const s = getSelection(); s.removeAllRanges(); s.addRange(r); copyBtn.textContent = "Selected: press Ctrl+C"; };
+  try { navigator.clipboard.writeText(buyText.textContent).then(done, fallback); } catch { fallback(); }
+});
+const close = () => { overlay.hidden = true; };
+document.getElementById("closeBuy").addEventListener("click", close);
+overlay.addEventListener("click", e => { if (e.target === overlay) close(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !overlay.hidden) close(); });
+</script>
+</body>
+</html>
