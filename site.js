@@ -143,8 +143,10 @@ const compare = document.getElementById("compare");
 if (compare) {
   const ROWS = [
     ["Speed on the ground", 1, 1, 1], ["Noclip (walking through walls)", 1, 1, 1], ["Speed while jumping", 0, 1, 1],
-    ["Fly", 0, 1, 1], ["Teleport", 0, 1, 1], ["Flags, strikes and timed bans (saved)", 0, 1, 1],
+    ["Fly", 0, 1, 1], ["Teleport (across the map or straight up)", 0, 1, 1], ["Deleted character parts (god mode)", 0, 1, 1],
+    ["Flags, strikes and timed bans (saved)", 0, 1, 1],
     ["Safe Mode", 0, 1, 1], ["Admin chat commands", 0, 1, 1], ["Remote spam limiter", 0, 0, 1],
+    ["Broken values sent to remotes (NaN, giant tables)", 0, 0, 1],
     ["Honeypot remotes", 0, 0, 1], ["Money Watch", 0, 0, 1], ["Combat, Obby, Racing and Simulator packs", 0, 0, 1],
     ["In-game admin panel (F7)", 0, 0, 1], ["Permanent and alt-account bans (optional)", 0, 0, 1], ["Every new version first", 0, 0, 1],
   ];

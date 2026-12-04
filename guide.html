@@ -54,6 +54,7 @@
     <div class="eyebrow">Bulwark AntiCheat</div>
     <h1>Setup guide</h1>
     <p>Setup takes about 5 minutes. This is the same guide that comes in your download.</p>
+    <div class="callout"><b>Version 1.1.0:</b> catches teleports straight up and teleports after standing still, slow noclipping through thick walls, and players who delete their own character parts. FULL also checks the values sent to your remotes, and the game packs got new options (see step 6). Your old <code>Config</code> settings still work.</div>
 
     <h2 id="install">1. Install</h2>
     <ol>
@@ -110,21 +111,24 @@ Bulwark.SetExempt(player, true)   -- off until you turn it back on</code></pre>
 <pre><code>Bulwark.ReportCash(player, 500, "Daily reward")
 Bulwark.ReportTransfer(giver, receiver, amountGiven, valueGotBack)</code></pre>
     <p><b>Game packs</b> return <code>true</code> when the action is allowed. If they return <code>false</code>, don't do the action.</p>
-<pre><code>-- Combat: before dealing damage
-if Bulwark.Combat.CheckHit(attacker, victim, { range = 8, cooldown = 0.5, damage = dmg, maxDamage = 30, weapon = "Sword", sight = true }) then
+<pre><code>-- Combat: before dealing damage. facing = true refuses hits on someone behind the attacker
+if Bulwark.Combat.CheckHit(attacker, victim, { range = 8, cooldown = 0.5, damage = dmg, maxDamage = 30, weapon = "Sword", sight = true, facing = true }) then
 	humanoid:TakeDamage(dmg)
 end
--- Obby: when a checkpoint is touched
-if Bulwark.Obby.Reached(player, stage) then saveStage(player, stage) end
--- Racing: checkpoints in order; car speed via the seat attribute BulwarkMaxSpeed
-Bulwark.Racing.Checkpoint(player, index, count)
+-- Obby: when a checkpoint is touched. Pass the part: touching it from far away is refused
+if Bulwark.Obby.Reached(player, stage, checkpointPart) then saveStage(player, stage) end
+-- Racing: checkpoints in order (pass the part too); car speed via the seat attribute BulwarkMaxSpeed
+Bulwark.Racing.Checkpoint(player, index, count, checkpointPart)
 -- Simulator: anything a script could do faster than a person
 if Bulwark.Simulator.Gain(player, "clicks", 1, 600) then giveCoins(player) end</code></pre>
-    <p><b>Admin panel:</b> owners and admins press <b>F7</b> in game.</p>
+    <p><b>Broken values:</b> every RemoteEvent is watched for things only cheats send on purpose: NaN, endless numbers, giant text and giant tables. They're logged and admins get an alert (set <code>Config.Remotes.CountBroken = true</code> to count them as flags). To refuse them in your own handler:</p>
+<pre><code>if not Bulwark.CheckArgs(player, itemId, amount) then return end</code></pre>
+    <p><b>Admin panel:</b> owners and admins press <b>F7</b> in game. Anyone else who calls it is flagged.</p>
 
     <h2 id="know">7. Good to know</h2>
     <ul>
       <li><b>Nothing catches every cheat.</b> Bulwark judges only what the server can see, so a cheat program can't switch it off, but your own remotes should still check what players send them.</li>
+      <li><b>Server Authority:</b> if your game uses Roblox's Server Authority (<code>Workspace.AuthorityMode = Server</code>), Roblox already refuses impossible movement, so Bulwark's movement checks switch off by themselves (<code>Config.TrustServerAuthority</code>). Everything else keeps running.</li>
       <li><b>In Studio</b> nothing is saved and nobody is really banned, so you can test safely.</li>
       <li><b>Bans</b> use Roblox's ban system and show under Creator Hub → Moderation → Bans.</li>
       <li>Your copy is licensed to you. Please don't share or resell it.</li>
